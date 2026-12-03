@@ -1,0 +1,39 @@
+{
+  "index": {
+    "stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+      "css/comun.css",
+      "css/index.css"
+    ],
+    "scripts": [
+      "js/logica.js",
+      "js/comun.js",
+      "js/index.js"
+    ]
+  },
+  "carrito": {
+    "stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+      "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+      "css/comun.css",
+      "css/carrito.css"
+    ],
+    "scripts": [
+      "js/logica.js",
+      "js/comun.js",
+      "js/carrito.js"
+    ]
+  },
+  "admin": {
+    "stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+      "css/comun.css",
+      "css/admin.css"
+    ],
+    "scripts": [
+      "js/logica.js",
+      "js/comun.js",
+      "js/admin.js"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "productos": [
+    {
+      "id": "prod-1779488682820",
+      "codigo": "ROS-01",
+      "nombre": "Ramo de rosas rojas",
+      "categoria": "ramos-rosas",
+      "descripcion": "",
+      "stock": 10,
+      "precioRegular": 15000,
+      "precioTemporada": 12500,
+      "precioTemporadaActivo": false,
+      "imagenes": [
+        "img/productos/1779835092210_r5txm5.jpg"
+      ],
+      "activo": true,
+      "destacado": true
+    },
+    {
+      "id": "prod-1779489520375",
+      "codigo": "ARR-01",
+      "nombre": "Arreglos en base",
+      "categoria": "arreglos-base",
+      "descripcion": "",
+      "stock": 10,
+      "precioRegular": 30000,
+      "precioTemporada": 24500,
+      "precioTemporadaActivo": false,
+      "imagenes": [
+        "img/productos/1779835083632_fqepe1.jpg"
+      ],
+      "activo": true,
+      "destacado": true
+    },
+    {
+      "id": "prod-1779489754059",
+      "codigo": "ROS-02",
+      "nombre": "Ramo para papá",
+      "categoria": "dia-del-padre",
+      "descripcion": "",
+      "stock": 10,
+      "precioRegular": 15000,
+      "precioTemporada": 12500,
+      "precioTemporadaActivo": false,
+      "imagenes": [
+        "img/productos/1779835075802_86n1fi.jpg"
+      ],
+      "activo": true,
+      "destacado": false
+    },
+    {
+      "id": "prod-1779489811810",
+      "codigo": "ARR-02",
+      "nombre": "Arreglo día de la madre",
+      "categoria": "dia-de-la-madre",
+      "descripcion": "",
+      "stock": 10,
+      "precioRegular": 35000,
+      "precioTemporada": 30500,
+      "precioTemporadaActivo": false,
+      "imagenes": [
+        "img/productos/1779835067546_29ub8v.jpg"
+      ],
+      "activo": true,
+      "destacado": false
+    },
+    {
+      "id": "prod-1779489914609",
+      "codigo": "ROS-03",
+      "nombre": "Girasoles",
+      "categoria": "ramos-rosas",
+      "descripcion": "",
+      "stock": 10,
+      "precioRegular": 10500,
+      "precioTemporada": 9500,
+      "precioTemporadaActivo": false,
+      "imagenes": [
+        "img/productos/1779835042313_3pkl9h.jpg"
+      ],
+      "activo": true,
+      "destacado": false
+    },
+    {
+      "id": "prod-1779825724584",
+      "codigo": "TUL-01",
+      "nombre": "Tulipanes",
+      "categoria": "ramos-rosas",
+      "descripcion": "Ramos de tulipanes de colores",
+      "stock": 10,
+      "precioRegular": 20000,
+      "precioTemporada": 18500,
+      "precioTemporadaActivo": false,
+      "imagenes": [
+        "img/productos/1779825719032_mti2wf.jpg"
+      ],
+      "activo": true,
+      "destacado": false
+    }
+  ],
+  "categorias": [
+    {
+      "id": "ramos-rosas",
+      "nombre": "Ramos",
+      "icono": "🌸",
+      "activa": true
+    },
+    {
+      "id": "arreglos-base",
+      "nombre": "Arreglos",
+      "icono": "🌸",
+      "activa": true
+    },
+    {
+      "id": "dia-del-padre",
+      "nombre": "Día del padre",
+      "icono": "🌸",
+      "activa": true
+    },
+    {
+      "id": "dia-de-la-madre",
+      "nombre": "Día de la madre",
+      "icono": "🌸",
+      "activa": true
+    }
+  ],
+  "config": {
+    "whatsapp": "50686053613",
+    "sinpe": "8605-3613",
+    "banco": "Banco Nacional",
+    "iban": "CR82015104520010352913",
+    "correo": "info@floristeriasb.com",
+    "direccionTienda": "Santa Bárbara, Heredia, Costa Rica",
+    "latTienda": 10.0369,
+    "lngTienda": -84.1594,
+    "tarifaExpress": 650,
+    "zonaMaximaKm": 12,
+    "factorRuta": 1,
+    "horaCierre": 19,
+    "diasCerrados": [0]
+  },
+  "actualizadoEl": "2026-12-03T00:00:00.000Z"
+}

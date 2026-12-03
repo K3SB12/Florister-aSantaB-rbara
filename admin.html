@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin | Floristería Santa Bárbara</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/comun.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ─── PANTALLA DE PIN ─── -->
+<div id="gatePinScreen" style="position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#1a3828,#2D5A3D);display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="emoji">🔐</span>
+      <h1>Acceso Restringido</h1>
+      <p>Ingresa tu PIN de 6 dígitos</p>
+    </div>
+    <div class="form-field">
+      <label for="gatePin">PIN de seguridad</label>
+      <input type="password" id="gatePin" placeholder="••••••" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" autocomplete="off"
+        onkeydown="if(event.key==='Enter') verificarGatePin()">
+    </div>
+    <button class="btn-login" onclick="verificarGatePin()">
+      <i class="fas fa-lock" style="margin-right:8px"></i>Acceder
+    </button>
+    <p style="text-align:center;margin-top:14px;font-size:12px;color:var(--gris);">
+      <span id="gatePinMsg"></span>
+    </p>
+    <div class="login-reset">
+      <button type="button" class="reset-link" onclick="mostrarResetOpciones()">
+        <i class="fas fa-key" aria-hidden="true"></i> Olvidé el PIN
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── DASHBOARD ─── -->
+<div id="dashboard">
+  <div class="dash-header">
+    <div class="dash-logo">🌸 <span>Santa Bárbara Admin</span></div>
+    <div class="dash-nav">
+      <button class="tab-btn active" onclick="mostrarTab('pedidos')" id="tabBtnPedidos">
+        <i class="fas fa-clipboard-list"></i><span>Pedidos</span>
+      </button>
+      <button class="tab-btn" onclick="mostrarTab('archivo')" id="tabBtnArchivo">
+        <i class="fas fa-archive"></i><span>Archivo</span>
+      </button>
+      <button class="tab-btn" onclick="mostrarTab('productos')" id="tabBtnProductos">
+        <i class="fas fa-box"></i><span>Productos</span>
+      </button>
+      <button class="tab-btn" onclick="mostrarTab('categorias')" id="tabBtnCategorias">
+        <i class="fas fa-tags"></i><span>Categorías</span>
+      </button>
+      <button class="tab-btn" onclick="mostrarTab('ajustes')" id="tabBtnAjustes">
+        <i class="fas fa-sliders-h"></i><span>Ajustes</span>
+      </button>
+      <button class="tab-btn" onclick="mostrarTab('publicar')" id="tabBtnPublicar">
+        <i class="fas fa-upload"></i><span>Publicar</span>
+      </button>
+      <button class="tab-btn" onclick="mostrarTab('backup')" id="tabBtnBackup">
+        <i class="fas fa-cloud"></i><span>Backup</span>
+      </button>
+      <button class="btn-salir" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="dash-content">
+    <!-- PEDIDOS -->
+    <div class="tab-panel active" id="tabPedidos">
+      <div class="panel-header">
+        <h2>📋 Pedidos</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-nuevo" onclick="abrirNuevoPedido()"><i class="fas fa-plus"></i> Nuevo pedido</button>
+          <button class="btn-nuevo" onclick="abrirPegarPedido()"><i class="fas fa-paste"></i> Pegar WhatsApp</button>
+          <button onclick="limpiarPedidos()" style="padding:8px 14px;background:#EFF6FF;color:#1D4ED8;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;"><i class="fas fa-archive"></i> Archivar entregados</button>
+        </div>
+      </div>
+      <div class="modal-field"><label for="buscarPedidos">Buscar por nombre, teléfono o número</label><input id="buscarPedidos" type="search" placeholder="Buscar pedido…" oninput="renderKanban()"></div>
+      <div class="kanban-board" id="kanbanBoard"></div>
+    </div>
+
+    <!-- ARCHIVO -->
+    <div class="tab-panel" id="tabArchivo">
+      <div class="panel-header">
+        <h2>🗃️ Pedidos archivados</h2>
+        <button class="btn-nuevo" onclick="exportarArchivoCSV()">
+          <i class="fas fa-file-csv"></i> Exportar CSV
+        </button>
+      </div>
+      <div id="listaArchivo"></div>
+    </div>
+
+    <!-- PRODUCTOS -->
+    <div class="tab-panel" id="tabProductos">
+      <div class="panel-header">
+        <h2>📦 Productos</h2>
+        <button class="btn-nuevo" onclick="abrirModalProducto()">
+          <i class="fas fa-plus"></i> Nuevo producto
+        </button>
+      </div>
+      <div id="listaProductos"></div>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="tab-panel" id="tabCategorias">
+      <div class="panel-header">
+        <h2>🏷️ Categorías</h2>
+        <button class="btn-nuevo" onclick="abrirModalCategoria()">
+          <i class="fas fa-plus"></i> Nueva categoría
+        </button>
+      </div>
+      <div class="cats-grid" id="listaCategorias"></div>
+    </div>
+
+    <!-- AJUSTES -->
+    <div class="tab-panel" id="tabAjustes">
+      <div class="panel-header"><h2>⚙️ Ajustes del negocio</h2><button class="btn-nuevo" onclick="guardarAjustes()">Guardar ajustes</button></div>
+      <div class="backup-box"><div class="modal-row">
+        <div class="modal-field"><label>WhatsApp con código de país</label><input id="cfgWhatsapp"></div>
+        <div class="modal-field"><label>SINPE móvil</label><input id="cfgSinpe"></div>
+        <div class="modal-field"><label>Correo</label><input id="cfgCorreo" type="email"></div>
+        <div class="modal-field"><label>Banco</label><input id="cfgBanco"></div>
+        <div class="modal-field"><label>IBAN</label><input id="cfgIban"></div>
+        <div class="modal-field"><label>Tarifa por km (₡)</label><input id="cfgTarifa" type="number" min="0"></div>
+        <div class="modal-field"><label>Zona máxima (km)</label><input id="cfgZona" type="number" min="1"></div>
+        <div class="modal-field"><label>Factor de ruta</label><input id="cfgFactor" type="number" min="1" step="0.1"></div>
+        <div class="modal-field"><label>Hora de cierre (0–23)</label><input id="cfgCierre" type="number" min="0" max="23"></div>
+        <div class="modal-field"><label>Días cerrados (0=domingo, separados por coma)</label><input id="cfgCerrados" placeholder="0"></div>
+        <div class="modal-field"><label>Dirección de la tienda</label><input id="cfgDireccion"></div>
+        <div class="modal-field"><label>Coordenadas (latitud, longitud)</label><div style="display:flex;gap:8px"><input id="cfgLat" type="number" step="any"><input id="cfgLng" type="number" step="any"></div></div>
+      </div></div>
+    </div>
+
+    <!-- PUBLICAR -->
+    <div class="tab-panel" id="tabPublicar">
+      <h2 style="margin-bottom:16px">🚀 Publicar catálogo</h2>
+      <div id="estadoPublicacion" class="backup-box"></div>
+      <div class="publish-box">
+        <h3>Conectar con GitHub en 3 pasos</h3>
+        <p>1. Escribe el repositorio. 2. Pega un token con permiso de contenido. 3. Prueba la conexión. El token protege la publicación, pero queda en este dispositivo si eliges recordarlo.</p>
+        <div class="github-token-field"><label>Repositorio (usuario/repositorio)</label><input id="githubRepo" placeholder="usuario/FLORISTERIA-SANTABARBARA"></div>
+        <div class="github-token-field"><label>Token</label><input type="password" id="githubToken" placeholder="github_pat_…"></div>
+        <div class="modal-row"><div class="modal-field"><label>Vence el</label><input type="date" id="githubTokenVence"></div><label class="modal-check"><input type="checkbox" id="githubRecordar"> Recordar en este dispositivo</label></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-backup" onclick="probarConexionGitHub()">Probar conexión</button><button class="btn-backup" onclick="verComoCliente()">👁️ Ver como cliente</button></div>
+        <div id="estadoConexion" style="margin-top:10px"></div>
+        <button class="btn-backup publicar" onclick="publicarCatalogo()" style="margin-top:14px;width:100%"><i class="fas fa-upload"></i> Publicar cambios</button>
+      </div>
+      <div class="backup-box"><h3>Imágenes sin usar</h3><button class="btn-backup" onclick="listarImagenesSinUso()">Revisar imágenes</button><div id="imagenesSinUso"></div></div>
+      <div class="backup-box"><h3>📣 Compartir mi catálogo</h3><p>Enlace público listo para enviar a clientes.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-backup" onclick="copiarEnlaceCatalogo()">Copiar enlace</button><button class="btn-backup" onclick="enviarCatalogoWhatsApp()">Enviar por WhatsApp</button><button class="btn-backup" onclick="compartirCatalogo()">Compartir</button><button class="btn-backup" onclick="descargarQR()">Descargar QR</button></div>
+        <div id="qrCatalogo" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <!-- BACKUP -->
+    <div class="tab-panel" id="tabBackup">
+      <h2 style="margin-bottom:16px">💾 Backup y Publicación</h2>
+      <div id="avisoRespaldo" class="backup-box" style="border-color:#F59E0B"></div>
+
+      <div class="publish-box" style="display:none">
+        <h3>🚀 Publicar catálogo para clientes</h3>
+        <p>Al publicar, se guardará un <code>catalogo.json</code> con todos los productos y categorías, incluidos los inactivos, para que el repositorio también sirva como respaldo.</p>
+        <div class="github-token-field">
+          <label>Repositorio GitHub (usuario/repo)</label>
+          <input type="text" id="githubRepoLegacy" placeholder="usuario/floristeria-santa-barbara"
+            oninput="localStorage.setItem(SB.STORAGE_KEYS.GITHUB_REPO,this.value)">
+        </div>
+        <div class="github-token-field">
+          <label>Token de acceso GitHub (opcional – para publicación automática)</label>
+          <input type="password" id="githubTokenLegacy" placeholder="ghp_xxxxxxxxxxxx"
+            oninput="localStorage.setItem(SB.STORAGE_KEYS.GITHUB_TOKEN,this.value)">
+        </div>
+        <p style="font-size:11px;opacity:.7;margin-top:6px">El token se guarda solo en tu dispositivo. Instrucciones: GitHub → Settings → Developer settings → Personal access tokens → Contents (write).</p>
+        <button class="btn-backup publicar" onclick="publicarCatalogo()" style="margin-top:12px">
+          <i class="fas fa-upload" style="margin-right:8px"></i>Publicar catálogo ahora
+        </button>
+      </div>
+
+      <div class="backup-box">
+        <h3>📥 Descargar copia de seguridad</h3>
+        <p>Guarda todos tus datos (productos, categorías, pedidos) en un archivo JSON. Úsalo para restaurar si cambias de dispositivo.</p>
+        <button class="btn-backup export" onclick="exportarBackup()">
+          <i class="fas fa-download"></i> Guardar respaldo completo
+        </button>
+      </div>
+
+      <div class="backup-box">
+        <h3>🕘 Versiones anteriores</h3>
+        <p>El sistema conserva hasta 10 versiones automáticas sin fotografías incrustadas.</p>
+        <div id="listaInstantaneas"></div>
+      </div>
+
+      <div class="backup-box">
+        <h3>🗑️ Papelera</h3>
+        <p>Los productos y categorías eliminados se conservan durante 30 días.</p>
+        <div id="listaPapelera"></div>
+      </div>
+
+      <div class="backup-box">
+        <h3>📤 Restaurar copia de seguridad</h3>
+        <p>Selecciona el archivo backup que descargaste anteriormente para restaurar todos los datos.</p>
+        <input type="file" id="inputBackup" accept=".json" class="hidden" onchange="importarBackup(this)">
+        <button class="btn-backup import" onclick="document.getElementById('inputBackup').click()">
+          <i class="fas fa-upload"></i> Seleccionar archivo de backup
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PEDIDO DETALLE -->
+<div class="modal-overlay" id="modalPedido" role="dialog" aria-modal="true" aria-labelledby="pedidoModalTitulo">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 id="pedidoModalTitulo" style="margin:0">Pedido</h3>
+      <button onclick="cerrarModal('modalPedido')" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--gris)"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="pedidoModalContenido"></div>
+    <select class="estado-select" id="pedidoEstadoSelect" onchange="cambiarEstadoPedido()">
+      <option value="nuevo">🆕 Nuevo</option>
+      <option value="preparando">🌸 Preparando</option>
+      <option value="entrega">🚚 En entrega</option>
+      <option value="entregado">✅ Entregado</option>
+    </select>
+    <div class="modal-actions" style="margin-top:12px;">
+      <button class="btn-modal-cancel" onclick="cerrarModal('modalPedido')">Cerrar</button>
+      <button class="btn-modal-cancel" onclick="imprimirPedido()"><i class="fas fa-print"></i> Imprimir</button>
+      <button class="btn-modal-save" onclick="enviarWaPedidoAdmin()" style="background:#25D366"><i class="fab fa-whatsapp"></i> Avisar estado</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NUEVO / PEGAR PEDIDO -->
+<div class="modal-overlay" id="modalNuevoPedido" role="dialog" aria-modal="true" aria-labelledby="tituloNuevoPedido">
+  <div class="modal-box">
+    <h3 id="tituloNuevoPedido">Nuevo pedido</h3>
+    <input type="hidden" id="npId">
+    <div class="modal-row"><div class="modal-field"><label>Cliente *</label><input id="npCliente"></div><div class="modal-field"><label>Teléfono *</label><input id="npTelefono" inputmode="tel"></div></div>
+    <div class="modal-row"><div class="modal-field"><label>Receptor</label><input id="npReceptor"></div><div class="modal-field"><label>Teléfono receptor</label><input id="npTelefonoReceptor" inputmode="tel"></div></div>
+    <div class="modal-row"><div class="modal-field"><label>Fecha de entrega</label><input id="npFecha" type="date"></div><div class="modal-field"><label>Horario</label><input id="npHorario"></div></div>
+    <div class="modal-row"><div class="modal-field"><label>Tipo</label><select id="npTipo"><option value="recogida">Recogida</option><option value="express">Express</option></select></div><div class="modal-field"><label>Pago</label><input id="npPago"></div></div>
+    <div class="modal-field"><label>Dirección</label><textarea id="npDireccion"></textarea></div>
+    <div class="modal-field"><label>Mensaje para tarjeta</label><textarea id="npTarjeta"></textarea></div>
+    <div class="modal-row"><div class="modal-field"><label>Producto</label><select id="npProducto"></select></div><div class="modal-field"><label>Cantidad</label><input id="npCantidad" type="number" min="1" value="1"></div></div>
+    <button class="btn-nuevo" onclick="agregarProductoPedido()">Agregar producto</button>
+    <div id="npProductos" style="margin:10px 0"></div>
+    <div class="modal-field"><label>Total (₡)</label><input id="npTotal" type="number" min="0"></div>
+    <div class="modal-actions"><button class="btn-modal-cancel" onclick="cerrarModal('modalNuevoPedido')">Cancelar</button><button class="btn-modal-save" onclick="guardarPedidoManual()">Guardar pedido</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalPegarPedido" role="dialog" aria-modal="true" aria-labelledby="tituloPegarPedido">
+  <div class="modal-box"><h3 id="tituloPegarPedido">Pegar pedido recibido por WhatsApp</h3><p>Pega el mensaje completo. Podrás revisar y completar los campos antes de guardarlo.</p>
+    <div class="modal-field"><textarea id="textoPedidoPegado" rows="12" placeholder="Pega aquí el pedido…"></textarea></div>
+    <div class="modal-actions"><button class="btn-modal-cancel" onclick="cerrarModal('modalPegarPedido')">Cancelar</button><button class="btn-modal-save" onclick="previsualizarPedidoPegado()">Revisar pedido</button></div>
+  </div>
+</div>
+
+<!-- MODAL CATEGORÍA -->
+<div class="modal-overlay" id="modalCategoria" role="dialog" aria-modal="true" aria-labelledby="tituloModalCat">
+  <div class="modal-box">
+    <h3 id="tituloModalCat">Nueva Categoría</h3>
+    <input type="hidden" id="catIdHidden">
+    <div class="modal-field">
+      <label>ID único (sin espacios)</label>
+      <input type="text" id="catId" placeholder="ramos-rosas">
+    </div>
+    <div class="modal-field">
+      <label>Nombre de la categoría</label>
+      <input type="text" id="catNombre" placeholder="Ramos de Rosas">
+    </div>
+    <div class="modal-field">
+      <label>Icono (emoji)</label>
+      <input type="text" id="catIcono" value="🌸">
+    </div>
+    <div class="modal-field">
+      <label class="modal-check">
+        <input type="checkbox" id="catActiva" checked> Categoría activa
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="cerrarModal('modalCategoria')">Cancelar</button>
+      <button class="btn-modal-save" onclick="guardarCategoria()">Guardar categoría</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRODUCTO -->
+<div class="modal-overlay" id="modalProducto" role="dialog" aria-modal="true" aria-labelledby="tituloModalProd">
+  <div class="modal-box">
+    <h3 id="tituloModalProd">Nuevo Producto</h3>
+    <input type="hidden" id="prodIdHidden">
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Código</label>
+        <input type="text" id="prodCodigo" placeholder="ROS-001">
+      </div>
+      <div class="modal-field">
+        <label>Categoría *</label>
+        <select id="prodCategoria"></select>
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Nombre del producto *</label>
+      <input type="text" id="prodNombre" placeholder="Ej: Ramo de Rosas Rojas">
+    </div>
+    <div class="modal-field">
+      <label>Descripción</label>
+      <textarea id="prodDescripcion" rows="2" placeholder="Describe brevemente el arreglo…"></textarea>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Precio regular (₡) *</label>
+        <input type="number" id="prodPrecioRegular" placeholder="28000" min="0">
+      </div>
+      <div class="modal-field">
+        <label>Precio oferta (₡)</label>
+        <input type="number" id="prodPrecioOferta" placeholder="24000" min="0">
+      </div>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Stock disponible</label>
+        <input type="number" id="prodStock" value="10" min="0">
+      </div>
+      <div class="modal-field" style="display:flex;align-items:flex-end;padding-bottom:2px;">
+        <label class="modal-check" style="margin-bottom:0">
+          <input type="checkbox" id="prodOfertaActiva"> Activar oferta
+        </label>
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Fotos del producto (máx. 10)</label>
+      <div class="fotos-zone" onclick="document.getElementById('inputFotos').click()">
+        <i class="fas fa-camera"></i>
+        <p>Toca para subir fotos desde tu celular o computadora</p>
+        <span style="font-size:11px;color:var(--gris)">Formatos: JPG, PNG · Máx 10 fotos</span>
+        <input type="file" id="inputFotos" multiple accept="image/*" class="hidden" onchange="procesarFotos(this)">
+      </div>
+      <div class="fotos-grid" id="previewFotos"></div>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label class="modal-check">
+          <input type="checkbox" id="prodActivo" checked> Producto activo
+        </label>
+      </div>
+      <div class="modal-field">
+        <label class="modal-check">
+          <input type="checkbox" id="prodDestacado"> Producto destacado ⭐
+        </label>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="cerrarModal('modalProducto')">Cancelar</button>
+      <button class="btn-modal-save" onclick="guardarProducto()">
+        <i class="fas fa-save" style="margin-right:6px"></i>Guardar producto
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">Mensaje</span>
+</div>
+<div id="undoBar" role="status" style="display:none;position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:10020;background:#1F2937;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 8px 24px #0004;align-items:center;gap:12px;max-width:calc(100vw - 24px)">
+  <span id="undoMsg">Elemento enviado a la papelera.</span>
+  <button type="button" onclick="deshacerUltimoBorrado()" style="border:0;border-radius:7px;padding:7px 10px;font-weight:700;cursor:pointer">Deshacer</button>
+</div>
+
+<script src="js/logica.js"></script>
+  <script src="js/pedidos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
+</body>
+</html>

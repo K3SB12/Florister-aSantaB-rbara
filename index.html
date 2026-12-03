@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Floristería Santa Bárbara – Flores frescas y arreglos a domicilio en Santa Bárbara, Heredia, Costa Rica. Pedidos por WhatsApp.">
+  <meta property="og:title" content="Floristería Santa Bárbara">
+  <meta property="og:description" content="Flores frescas desde 1997. Entrega el mismo día en Santa Bárbara, Heredia.">
+  <meta property="og:image" content="https://k3sb12.github.io/FLORISTERIA-SANTABARBARA/fondo-floristeria.jpg">
+  <meta property="og:url" content="https://k3sb12.github.io/FLORISTERIA-SANTABARBARA/index.html">
+  <link rel="canonical" href="https://k3sb12.github.io/FLORISTERIA-SANTABARBARA/index.html">
+  <meta name="theme-color" content="#2D5A3D">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <title>Floristería Santa Bárbara | Flores frescas – Costa Rica</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="css/comun.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-emoji">🌸</span>
+      <div class="logo-text">
+        <h1>Santa Bárbara</h1>
+        <span>Flores frescas · Costa Rica</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="carrito.html">Carrito</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" onclick="location.href='carrito.html'" aria-label="Carrito">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <a href="https://wa.me/50686053613" target="_blank" class="btn-wa" rel="noopener" data-wa-link>
+        <i class="fab fa-whatsapp"></i> Pedir
+      </a>
+      <button class="menu-btn" onclick="toggleMobileMenu()" aria-label="Menú">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Inicio</a>
+  <a href="#catalogo" onclick="closeMobileMenu()">Catálogo</a>
+  <a href="carrito.html">🛍️ Carrito</a>
+  <a href="https://wa.me/50686053613" target="_blank" rel="noopener" data-wa-link>💬 WhatsApp</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="inicio">
+  <div class="hero-bg">
+    <img src="fondo-floristeria.jpg" alt="Flores frescas Floristería Santa Bárbara" loading="eager"
+      onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#1a3828,#2D5A3D)'">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">💐 Desde 1997 en Santa Bárbara, Heredia</div>
+    <h2>Flores que cuentan<br><em>tu historia</em></h2>
+    <p>Arreglos frescos seleccionados a mano para tus momentos especiales. Entrega el mismo día en Santa Bárbara y zonas cercanas.</p>
+    <div class="hero-btns">
+      <a href="#catalogo" class="btn-primary">Ver Catálogo <i class="fas fa-arrow-down"></i></a>
+      <a href="https://wa.me/50686053613" target="_blank" rel="noopener" class="btn-outline" data-wa-link>
+        <i class="fab fa-whatsapp" style="color:#4ADE80"></i> WhatsApp Directo
+      </a>
+    </div>
+    <div class="badges-row">
+      <span class="badge"><i class="fas fa-truck" style="color:#86EFAC"></i> Entrega el mismo día</span>
+      <span class="badge"><i class="fas fa-leaf" style="color:#86EFAC"></i> Flores frescas</span>
+      <span class="badge"><i class="fas fa-star" style="color:#FCD34D"></i> +25 años de experiencia</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-item">
+      <i class="fas fa-truck-fast"></i>
+      <h4>Express a domicilio</h4>
+      <p>Calculamos el costo según tu ubicación en el mapa.</p>
+    </div>
+    <div class="feature-item">
+      <i class="fab fa-whatsapp"></i>
+      <h4>Pedido por WhatsApp</h4>
+      <p>Confirmación inmediata y atención personalizada.</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-store"></i>
+      <h4>Recoger en tienda</h4>
+      <p>Sin costo adicional. Santa Bárbara, Heredia.</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-mobile-alt"></i>
+      <h4>SINPE Móvil</h4>
+      <p>Pago fácil y seguro al <span data-sinpe>8605-3613</span>.</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-money-bill-wave"></i>
+      <h4>Efectivo</h4>
+      <p>Pago al recoger en tienda.</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-university"></i>
+      <h4>Transferencia bancaria</h4>
+      <p>Banco Nacional. Cuenta IBAN incluida en el pedido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CATÁLOGO ─── -->
+<section id="catalogo" class="catalogo-section">
+  <div class="section-header">
+    <span class="section-label">🌺 Catálogo</span>
+    <h2>Nuestros Arreglos</h2>
+    <p>Elige por categoría o explora todos nuestros arreglos frescos</p>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros-wrap" id="filtrosWrap" style="display:none">
+    <button class="filtro-btn active" data-cat="todos" onclick="filtrar('todos')">
+      <i class="fas fa-border-all"></i> Todos
+    </button>
+    <!-- categorías se inyectan aquí -->
+  </div>
+
+  <!-- Skeletons -->
+  <div class="skeleton-grid" id="skeletonGrid">
+    <div class="skeleton-card" style="height:340px">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-line" style="margin-top:14px"></div>
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line short"></div>
+    </div>
+    <div class="skeleton-card" style="height:340px">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-line" style="margin-top:14px"></div>
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line short"></div>
+    </div>
+    <div class="skeleton-card" style="height:340px">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-line" style="margin-top:14px"></div>
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line short"></div>
+    </div>
+    <div class="skeleton-card" style="height:340px">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-line" style="margin-top:14px"></div>
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line short"></div>
+    </div>
+  </div>
+
+  <!-- Grid real -->
+  <div class="productos-grid" id="productosGrid" style="display:none"></div>
+
+  <!-- Empty -->
+  <div class="empty-state" id="emptyState" style="display:none">
+    <i class="fas fa-seedling"></i>
+    <p>No hay productos en este momento.</p>
+    <button type="button" class="btn-primary" onclick="cargarDatos()" style="margin-top:12px">Reintentar</button>
+    <a href="https://wa.me/50686053613" style="color:var(--verde);font-weight:600;margin-top:12px;display:inline-block" data-wa-link>Consultar disponibilidad por WhatsApp</a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🌸 Santa Bárbara</h3>
+      <p>Llevamos más de 25 años llevando alegría a través de flores frescas. Cada arreglo es hecho con amor y cuidado.</p>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="carrito.html">Carrito</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horario</h4>
+      <ul>
+        <li><a data-horario>Lun–Sáb: 9am – 7pm</a></li>
+        <li><a data-cerrado>Dom: Cerrado</a></li>
+        <li><a data-express>Express disponible durante los días abiertos.</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul class="footer-contact">
+        <li><i class="fab fa-whatsapp"></i><span data-sinpe>8605-3613</span></li>
+        <li><i class="fas fa-envelope"></i><span>info@floristeriasb.com</span></li>
+        <li><i class="fas fa-map-marker-alt"></i><span>Santa Bárbara, Heredia</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year></span> Floristería Santa Bárbara. Todos los derechos reservados.</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Flotante -->
+<a href="https://wa.me/50686053613" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp" data-wa-link>
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Modal Imagen -->
+<div class="img-modal" id="imgModal" role="dialog" aria-modal="true">
+  <button class="img-modal-close" onclick="cerrarModal()" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+  <img id="imgModalSrc" src="" alt="Vista ampliada del producto">
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">¡Agregado al carrito!</span>
+</div>
+
+<script src="js/logica.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html> 
