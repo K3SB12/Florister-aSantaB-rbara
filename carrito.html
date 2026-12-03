@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito y Pedido | Floristería Santa Bárbara</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://a.tile.openstreetmap.org">
+  <link rel="preconnect" href="https://b.tile.openstreetmap.org">
+  <link rel="preconnect" href="https://c.tile.openstreetmap.org">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+  <!-- Leaflet CSS cargado siempre pero JS solo si se necesita -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="css/comun.css">
+  <link rel="stylesheet" href="css/carrito.css?v=20261203-2">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-emoji">🌸</span>
+      <h1>Santa Bárbara</h1>
+    </a>
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> <span class="hide-xs">Seguir comprando</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Finalizar tu pedido</h1>
+
+  <!-- STEPPER -->
+  <div class="stepper" id="stepper">
+    <div class="step">
+      <div class="step-num active" id="sn1">1</div>
+      <span class="step-label active" id="sl1">Carrito</span>
+    </div>
+    <div class="step-sep" id="ss12"></div>
+    <div class="step">
+      <div class="step-num" id="sn2">2</div>
+      <span class="step-label" id="sl2">Entrega</span>
+    </div>
+    <div class="step-sep" id="ss23"></div>
+    <div class="step">
+      <div class="step-num" id="sn3">3</div>
+      <span class="step-label" id="sl3">Confirmar</span>
+    </div>
+  </div>
+
+  <div id="pedidoPendienteBanner" class="panel" style="display:none;border:2px solid #F59E0B;background:#FFFBEB;padding:16px;">
+    <strong>Tu pedido todavía no está confirmado.</strong>
+    <p style="font-size:13px;color:var(--gris);margin:6px 0 12px">Puedes continuar y confirmar si el mensaje ya fue enviado por WhatsApp.</p>
+    <button class="btn-next" style="width:100%" onclick="continuarPedidoPendiente()">Continuar mi pedido</button>
+  </div>
+
+  <!-- ═══ PASO 1: CARRITO ═══ -->
+  <div id="step1Content">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 class="panel-title" style="margin:0">🛍️ Tu carrito</h2>
+        <button class="btn-vaciar" onclick="vaciarCarrito()"><i class="fas fa-trash" style="margin-right:4px"></i>Vaciar</button>
+      </div>
+
+      <div id="carritoItems"></div>
+
+      <div id="carritoVacio" class="carrito-vacio" style="display:none">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Tu carrito está vacío</p>
+        <a href="index.html" style="color:var(--verde);font-weight:600">Ver catálogo →</a>
+      </div>
+
+      <div id="resumenCarrito" class="totales" style="margin-top:16px">
+        <div class="total-row"><span>Subtotal:</span><span id="subtotal">₡0</span></div>
+        <div class="total-row" id="filaExpress" style="display:none">
+          <span>Envío express:</span><span id="costoExpressDisplay">₡0</span>
+        </div>
+        <div class="total-row final"><span>Total:</span><span id="totalFinal">₡0</span></div>
+      </div>
+    </div>
+
+    <button class="btn-next" id="btnContinuar" onclick="irAPaso(2)" style="width:100%">
+      Continuar <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+
+  <!-- ═══ PASO 2: DATOS DE ENTREGA ═══ -->
+  <div id="step2Content" style="display:none">
+    <div class="panel">
+      <h2 class="panel-title">📋 Datos de entrega</h2>
+
+      <!-- Quien compra -->
+      <div class="form-section">
+        <p class="form-section-title"><i class="fas fa-user"></i> Quien compra</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombreComprador">Nombre completo *</label>
+            <input type="text" id="nombreComprador" placeholder="Ej: María Fernández" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="telefonoComprador">Teléfono *</label>
+            <input type="tel" id="telefonoComprador" placeholder="8888-8888" autocomplete="tel" maxlength="9">
+          </div>
+        </div>
+      </div>
+
+      <!-- Quien recibe -->
+      <div class="form-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <p class="form-section-title" style="margin:0"><i class="fas fa-gift"></i> Quien recibe</p>
+          <label class="check-mismo">
+            <input type="checkbox" id="mismoReceptor" onchange="toggleReceptor()">
+            <span>Es la misma persona</span>
+          </label>
+        </div>
+        <div id="datosReceptorDiv" class="form-row">
+          <div class="form-group">
+            <label for="nombreReceptor">Nombre *</label>
+            <input type="text" id="nombreReceptor" placeholder="Ej: Ana López" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="telefonoReceptor">Teléfono *</label>
+            <input type="tel" id="telefonoReceptor" placeholder="7777-7777" autocomplete="tel" maxlength="9">
+          </div>
+        </div>
+      </div>
+
+      <!-- Fecha y horario -->
+      <div class="form-row" style="margin-bottom:14px">
+        <div class="form-group">
+          <label for="fecha">Fecha de entrega *</label>
+          <input type="date" id="fecha">
+        </div>
+        <div class="form-group">
+          <label for="horario">Horario preferido</label>
+          <select id="horario">
+            <option value="cualquiera">Cualquier horario</option>
+            <option value="manana">Mañana (8am–12pm)</option>
+            <option value="tarde">Tarde (12pm–6pm)</option>
+            <option value="noche">Noche (6pm+)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Mensaje tarjeta -->
+      <div class="form-group" style="margin-bottom:14px">
+        <label for="mensajeTarjeta">Mensaje para la tarjeta (opcional)</label>
+        <textarea id="mensajeTarjeta" rows="2" placeholder="Ej: Feliz cumpleaños, te quiero mucho…" maxlength="200"></textarea>
+        <span style="font-size:11px;color:var(--gris);text-align:right;display:block;margin-top:3px"><span id="charCount">0</span>/200</span>
+      </div>
+
+      <!-- Observaciones -->
+      <div class="form-group" style="margin-bottom:20px">
+        <label for="observaciones">Observaciones / instrucciones especiales</label>
+        <textarea id="observaciones" rows="2" placeholder="Ej: Tocar timbre, dejar en portería…"></textarea>
+      </div>
+
+      <!-- Tipo de entrega -->
+      <p class="form-section-title"><i class="fas fa-truck"></i> Tipo de entrega</p>
+      <div class="entrega-opts">
+        <!-- Recogida -->
+        <label class="entrega-opt">
+          <input type="radio" name="tipoEntrega" value="recogida" onchange="toggleEntrega()">
+          <div class="entrega-card">
+            <i class="fas fa-store"></i>
+            <h4>Recoger en tienda</h4>
+            <p>Sin costo adicional</p>
+          </div>
+          <div class="entrega-indicator"></div>
+        </label>
+        <!-- Express -->
+        <label class="entrega-opt">
+          <input type="radio" name="tipoEntrega" value="express" onchange="toggleEntrega()" checked>
+          <div class="entrega-card">
+            <i class="fas fa-truck-fast"></i>
+            <h4>Express a domicilio</h4>
+            <p>Costo estimado por km; se confirma por WhatsApp</p>
+          </div>
+          <div class="entrega-indicator"></div>
+        </label>
+      </div>
+
+      <!-- Sección Express -->
+      <div id="seccionExpress" style="margin-top:16px">
+        <div class="dir-manual">
+          <div class="dir-manual-info">
+            <i class="fas fa-info-circle" style="margin-right:6px"></i>
+            <strong>Selecciona tu ubicación en el mapa</strong> o ingresa la dirección abajo para continuar sin mapa.
+          </div>
+          <div class="form-group" style="margin-bottom:8px">
+            <label for="direccionTexto">Dirección como referencia (sin mapa)</label>
+            <input type="text" id="direccionTexto" placeholder="Ej: De la iglesia 200m sur, casa color verde…">
+          </div>
+          <button onclick="usarDireccionTexto()" style="
+            background:none;border:1.5px solid var(--verde);color:var(--verde);
+            padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;
+            display:flex;align-items:center;gap:6px;width:100%;justify-content:center;
+          ">
+            <i class="fas fa-map-pin"></i> Usar esta dirección (sin mapa)
+          </button>
+        </div>
+
+        <div id="mapSection" style="margin-top:14px">
+          <div id="mapLoadingMsg">
+            <i class="fas fa-map-marked-alt"></i>
+            Preparando mapa… <span style="font-size:12px;display:block;margin-top:4px;opacity:.7">También puedes continuar usando la dirección escrita.</span>
+          </div>
+          <div id="map"></div>
+          <div id="mapErrorMsg">
+            <i class="fas fa-exclamation-triangle" style="margin-right:6px"></i>
+            Error al cargar el mapa. Usa la dirección de texto arriba.
+            <button onclick="recargarMapa()" style="margin-left:10px;background:none;border:none;cursor:pointer;color:var(--rosa);font-weight:600;">Reintentar</button>
+          </div>
+        </div>
+
+        <div id="infoDistancia">
+          <div class="dist-row"><span>Distancia estimada:</span><span id="distanciaTexto" style="font-weight:600">—</span></div>
+          <div class="dist-total"><span>Costo envío:</span><span id="costoExpress">₡0</span></div>
+          <p style="font-size:11px;color:var(--gris);margin-top:6px">* Distancia en línea recta. Puede variar.</p>
+        </div>
+
+        <div class="form-group" style="margin-top:12px">
+          <label for="referencias">Dirección completa y señas *</label>
+          <textarea id="referencias" rows="3" placeholder="Ej: Condominio Las Flores, torre 3, apt 502. Portón negro, timbre 502."></textarea>
+        </div>
+      </div>
+
+      <!-- Sección Recogida -->
+      <div id="infoRecogida">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3 style="font-weight:600;margin-bottom:6px">Recogida en tienda</h3>
+        <p style="font-size:13px;color:var(--gris);margin-bottom:10px">
+          Santa Bárbara, Heredia, Costa Rica<br>Del parque 200m al sur<br>
+          <span style="font-size:12px">Lun–Sáb: 9am–7pm</span>
+        </p>
+        <a href="https://maps.google.com/?q=10.0369,-84.1594" target="_blank" rel="noopener"
+          style="color:var(--verde);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px">
+          <i class="fas fa-external-link-alt"></i> Ver en Google Maps
+        </a>
+      </div>
+    </div>
+
+    <div class="btn-nav-row">
+      <button class="btn-back" onclick="irAPaso(1)"><i class="fas fa-arrow-left"></i> Volver</button>
+      <button class="btn-next" onclick="irAPaso(3)">Revisar pedido <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══ PASO 3: CONFIRMACIÓN ═══ -->
+  <div id="step3Content" style="display:none">
+    <div class="panel">
+      <h2 class="panel-title" style="text-align:center">✅ Confirma tu pedido</h2>
+      <div id="avisosCatalogo" style="display:none;background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;padding:12px;margin-bottom:14px;color:#9A3412;font-size:13px"></div>
+
+      <!-- Productos resumen -->
+      <div class="form-section">
+        <p class="form-section-title"><i class="fas fa-shopping-bag"></i> Productos</p>
+        <div class="resumen-productos" id="resumenProductos"></div>
+        <div class="totales">
+          <div class="total-row"><span>Subtotal:</span><span id="resumenSubtotal">₡0</span></div>
+          <div class="total-row" id="filaExpressResumen" style="display:none">
+            <span>Envío (<span id="resumenDistancia">—</span>):</span><span id="resumenExpress">₡0</span>
+          </div>
+          <div class="total-row final"><span>Total a pagar:</span><span id="resumenTotal">₡0</span></div>
+        </div>
+      </div>
+
+      <!-- Datos entrega resumen -->
+      <div class="resumen-entrega-box" id="resumenEntregaBox"></div>
+
+      <!-- Método de pago -->
+      <div class="form-section">
+        <p class="form-section-title"><i class="fas fa-credit-card"></i> Método de pago</p>
+        <div class="pago-opts">
+            <!-- SINPE Móvil -->
+            <label class="pago-opt">
+                <input type="radio" name="pago" value="sinpe" checked>
+                <span class="check-indicator" aria-hidden="true"></span>
+                <i class="fas fa-mobile-alt pago-opt-icon"></i>
+                <div class="pago-opt-info">
+                    <strong>SINPE Móvil</strong>
+                    <span>Al número <b data-sinpe>8605-3613</b></span>
+                </div>
+            </label>
+        
+            <!-- Efectivo -->
+            <label class="pago-opt" id="pagoEfectivo">
+                <input type="radio" name="pago" value="efectivo">
+                <span class="check-indicator" aria-hidden="true"></span>
+                <i class="fas fa-money-bill-wave pago-opt-icon"></i>
+                <div class="pago-opt-info">
+                    <strong>Efectivo</strong>
+                    <span>Solo disponible en recogida de tienda</span>
+                </div>
+            </label>
+        
+            <!-- Transferencia bancaria -->
+            <label class="pago-opt">
+                <input type="radio" name="pago" value="transferencia">
+                <span class="check-indicator" aria-hidden="true"></span>
+                <i class="fas fa-university pago-opt-icon"></i>
+                <div class="pago-opt-info">
+                    <strong>Transferencia bancaria</strong>
+                    <span data-banco>Banco Nacional – Cuenta IBAN: CR82015104520010352913</span>
+                </div>
+            </label>
+        </div>
+
+      <!-- Términos -->
+      <label class="custom-check-label" style="margin-bottom:16px;padding:12px;border:1.5px solid var(--crema-dark);border-radius:10px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+        <input type="checkbox" id="terminos" class="custom-check-input">
+        <span class="custom-check-box"></span>
+        <span style="font-size:13px;color:var(--gris);line-height:1.5;">Confirmo que los datos son correctos y entiendo que el pedido se procesará vía WhatsApp. Debo confirmar el pago para que sea válido, una vez que acepte la boleta será enviada al chat de la floristería. <strong style="color:var(--verde)">Acepto los términos.</strong></span>
+      </label>
+      
+      <button class="btn-enviar" id="btnEnviar" onclick="enviarPedido()">
+        <i class="fab fa-whatsapp"></i>
+        <span>Enviar pedido por WhatsApp</span>
+      </button>
+      <p style="text-align:center;font-size:12px;color:var(--gris);margin-top:10px">
+        <i class="fas fa-lock" style="margin-right:4px"></i>Serás redirigido a WhatsApp con todos los detalles
+      </p>
+      <p style="text-align:center;font-size:12px;color:var(--gris);margin-top:6px">El total final lo confirma la florista por WhatsApp.</p>
+    </div>
+
+    <button class="btn-back" style="width:100%;margin-top:4px" onclick="irAPaso(2)">
+      <i class="fas fa-arrow-left"></i> Volver a datos de entrega
+    </button>
+  </div>
+</main>
+
+<!-- MODAL WHATSAPP -->
+<div class="modal-overlay" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waModalTitulo">
+  <div class="modal-box">
+    <button class="modal-close" onclick="cerrarWaModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-icon">💬</div>
+    <p class="modal-title" id="waModalTitulo">Enviar tu pedido</p>
+    <p class="modal-sub" id="waModalSub">Elige cómo quieres enviar el pedido. Tus datos se conservarán hasta que confirmes.</p>
+    <div class="modal-btns">
+      <button class="modal-btn wa-app" onclick="abrirWaApp()">
+        <i class="fab fa-whatsapp"></i> Abrir app de WhatsApp
+      </button>
+      <button class="modal-btn wa-web" onclick="abrirWaWeb()">
+        <i class="fas fa-desktop"></i> WhatsApp Web
+      </button>
+      <div class="modal-sep">o</div>
+      <button class="modal-btn copy-btn" onclick="copiarPedido()">
+        <i class="fas fa-copy"></i> Copiar texto del pedido
+      </button>
+      <div class="modal-sep">confirmación</div>
+      <button class="modal-btn wa-app" onclick="confirmarPedidoEnviado()">
+        <i class="fas fa-check"></i> Sí, ya envié mi pedido
+      </button>
+      <button class="modal-btn wa-web" onclick="reintentarPedido()">
+        <i class="fas fa-redo"></i> No, reintentar
+      </button>
+    </div>
+    <p style="text-align:center;font-size:11px;color:var(--gris);margin-top:12px">
+      Si no se abre automáticamente, usa "Copiar texto" y pégalo en WhatsApp.
+    </p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitulo">
+  <div class="modal-box" style="text-align:center">
+    <div class="modal-icon">✅</div>
+    <p class="modal-title" id="successTitulo">¡Pedido enviado!</p>
+    <p class="modal-sub">Número <strong id="successPedidoId"></strong></p>
+    <button class="modal-btn wa-app" onclick="reiniciarTodo()">Hacer otro pedido</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">Mensaje</span>
+</div>
+
+<script src="js/logica.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/carrito.js?v=20261203-2"></script>
+</body>
+</html>
