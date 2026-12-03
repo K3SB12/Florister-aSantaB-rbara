@@ -1,0 +1,15 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;}
+body{overflow-x:hidden;}
+button,input,select,textarea{font:inherit;}
+.hidden{display:none!important;}
+.toast{
+  position:fixed;left:50%;display:flex;align-items:center;gap:8px;
+  opacity:0;pointer-events:none;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.ok i{color:#4ADE80;}
+.toast.error i{color:#F87171;}
+button{min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #E9B8C5;outline-offset:2px}
+
